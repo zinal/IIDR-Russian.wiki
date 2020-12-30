@@ -11,3 +11,9 @@
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/31-running-workload.png|alt=31-running-workload]]
+
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
+
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/41-mirror-started.png|alt=41-mirror-started]]
+
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/42-mirror-statistics.png|alt=42-mirror-statistics]]
