@@ -51,17 +51,52 @@
 средства первоначальной синхронизации для параллельного выполнения этой
 операции и без необходимости привлечения сторонних инструментов.
 
-## Тестовый сценарий
+## Описание источника данных
+
+Для примера рассматриваем процедуру первоначальной синхронизации таблицы
+`CDCDEMO.TAB_BIG`, содержащей 100 млн. строк, из источника Oracle Database.
+При этом все инструкции этой статьи применимы к любым типам источников
+данных, поддерживаемых IBM CDC (например, PostgreSQL, IBM Db2,
+Microsoft SQL Server).
+
+Структура исходной таблицы приведена ниже:
+```SQL
+CREATE TABLE cdcdemo.tab_big (
+  A INTEGER NOT NULL PRIMARY KEY,
+  B VARCHAR2(100) NOT NULL,
+  C TIMESTAMP NOT NULL,
+  D NUMBER NOT NULL,
+  E VARCHAR2(50),
+  F CHAR(10)
+) TABLESPACE cdcdemo;
+```
+
+Полный скрипт для создания исходной таблицы и наполнения её тестовыми
+данными приведён в репозитории Github.
+
+Для имитации пользовательской нагрузки на источник и внесение изменений
+в исходную таблицу в процессе первоначальной синхронизации подготовлен
+сценарий для инструмента Apache JMeter. Указанный сценарий выполняет
+команды `UPDATE` над случайно выбранными записями в четыре потока,
+в каждом потоке выполняя 250 тысяч операций без задержек (всего 1 млн.
+операций обновления записей).
+
+## Описание получателя данных
 
 
+## Настройка основного процесса репликации
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/00-sub-config.png|alt=00-sub-config]]
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/01-user-exit.png|alt=01-user-exit]]
 
+## Настройка вспомогательных подписок
+
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/10-copy-start.png|alt=10-copy-start]]
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/20-set-kafka-prefix.png|alt=20-set-kafka-prefix]]
+
+## Запуск первоначальной синхронизации
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
 
@@ -69,6 +104,10 @@
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
 
+## Запуск основного процесса репликации
+
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/41-mirror-started.png|alt=41-mirror-started]]
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/42-mirror-statistics.png|alt=42-mirror-statistics]]
+
+## Заключение
