@@ -99,7 +99,7 @@
 Apache Kafka подобные избыточные записи об изменениях обычно не создают
 каких-либо сложностей при обработке.
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/diagrams/sub-capture-points.png|alt=sub-capture-points]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/diagrams/sub-capture-points.png|alt=sub-capture-points]]
 
 
 ## Описание источника данных
@@ -194,7 +194,7 @@ Confluent Schema Registry.
 подписки установлены параметры подключения к сервисам Zookeeper и Schema Registry.
 На рисунке ниже приведён внешний вид соответствующих настроек в консоли управления.
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/00-sub-config.png|alt=00-sub-config]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/00-sub-config.png|alt=00-sub-config]]
 
 Также для подписки `BIGTAB1` настроен обработчик форматирования данных (KCOP = Kafka Custom
 Operation Processor), настройки которого установлены в файле `kafka-avro-config.properties`.
@@ -203,7 +203,7 @@ Operation Processor), настройки которого установлены
 Настройка обработчика форматирования выполняется в диалоговом окне "User Exit"
 консоли управления, показанном на рисунке ниже.
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/01-user-exit.png|alt=01-user-exit]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/01-user-exit.png|alt=01-user-exit]]
 
 Введённые на уровне подписки настройки подключения к кластеру Kafka и сервису
 Schema Registry реально не используются (хотя технически они должны присутствовать),
@@ -253,7 +253,7 @@ null.UB.ENTTYP.override="UB"
 опцию "Copy subscription" (см. рисунок ниже) и заполнив опции в
 последовательности диалоговых окон.
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/10-copy-start.png|alt=10-copy-start]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/10-copy-start.png|alt=10-copy-start]]
 
 Затем из созданной подписки необходимо исключить лишние таблицы
 средствами консоли управления.
@@ -286,7 +286,7 @@ CDC с наименованием `kafka1`, не установлен парам
 целевой очереди Kafka достаточно установить параметр "Topic Prefix"
 в значение `kafka1.ora1.sourcedb` (см. рисунок ниже).
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/20-set-kafka-prefix.png|alt=20-set-kafka-prefix]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/20-set-kafka-prefix.png|alt=20-set-kafka-prefix]]
 
 ### Создание необходимого количества вспомогательных подписок
 
@@ -326,16 +326,16 @@ unlock subscription ;
 
 ## Запуск первоначальной синхронизации
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/31-running-workload.png|alt=31-running-workload]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/31-running-workload.png|alt=31-running-workload]]
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
 
 ## Запуск основного процесса репликации
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/41-mirror-started.png|alt=41-mirror-started]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/41-mirror-started.png|alt=41-mirror-started]]
 
-[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/42-mirror-statistics.png|alt=42-mirror-statistics]]
+[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/42-mirror-statistics.png|alt=42-mirror-statistics]]
 
 ## Заключение
