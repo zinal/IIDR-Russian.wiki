@@ -5,7 +5,7 @@
 поддерживаемых типов источников в получатели Apache Kafka за счёт
 параллельного выполнения операций.
 
-Все скрипты и примеры кода опубликованы в [репозитории Github](https://github.com/zinal/IIDR-Russian/tree/main/kafka-parallel-refresh).
+Все скрипты и примеры кода опубликованы в [репозитории Github](/zinal/IIDR-Russian/tree/main/kafka-parallel-refresh).
 
 
 ## Предварительные замечания
@@ -99,7 +99,7 @@
 Apache Kafka подобные избыточные записи об изменениях обычно не создают
 каких-либо сложностей при обработке.
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/diagrams/sub-capture-points.png|alt=sub-capture-points]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/diagrams/sub-capture-points.png|alt=sub-capture-points]]
 
 
 ## Описание источника данных
@@ -123,7 +123,7 @@ CREATE TABLE cdcdemo.tab_big (
 ```
 
 Полный скрипт для создания исходной таблицы и наполнения её тестовыми
-данными [приведён в репозитории Github](https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/database-oracle.sql).
+данными [приведён в репозитории Github](/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/database-oracle.sql).
 
 Система-источник была развёрнута на сервере с процессором Power8
 под управлением операционной системы AIX.
@@ -137,7 +137,7 @@ CREATE TABLE cdcdemo.tab_big (
 
 Для имитации пользовательской нагрузки на источник и внесение изменений
 в исходную таблицу в процессе первоначальной синхронизации подготовлен
-[сценарий для инструмента Apache JMeter](https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/parallel-refresh-workload.jmx).
+[сценарий для инструмента Apache JMeter](/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/parallel-refresh-workload.jmx).
 
 Указанный сценарий выполняет команды `UPDATE` над случайно выбранными
 записями в четыре потока, в каждом потоке выполняя 250 тысяч операций
@@ -194,7 +194,7 @@ Confluent Schema Registry.
 подписки установлены параметры подключения к сервисам Zookeeper и Schema Registry.
 На рисунке ниже приведён внешний вид соответствующих настроек в консоли управления.
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/00-sub-config.png|alt=00-sub-config]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/00-sub-config.png|alt=00-sub-config]]
 
 Также для подписки `BIGTAB1` настроен обработчик форматирования данных (KCOP = Kafka Custom
 Operation Processor), настройки которого установлены в файле `kafka-avro-config.properties`.
@@ -203,7 +203,7 @@ Operation Processor), настройки которого установлены
 Настройка обработчика форматирования выполняется в диалоговом окне "User Exit"
 консоли управления, показанном на рисунке ниже.
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/01-user-exit.png|alt=01-user-exit]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/01-user-exit.png|alt=01-user-exit]]
 
 Введённые на уровне подписки настройки подключения к кластеру Kafka и сервису
 Schema Registry реально не используются (хотя технически они должны присутствовать),
@@ -253,7 +253,7 @@ null.UB.ENTTYP.override="UB"
 опцию "Copy subscription" (см. рисунок ниже) и заполнив опции в
 последовательности диалоговых окон.
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/10-copy-start.png|alt=10-copy-start]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/10-copy-start.png|alt=10-copy-start]]
 
 Затем из созданной подписки необходимо исключить лишние таблицы
 средствами консоли управления.
@@ -286,7 +286,7 @@ CDC с наименованием `kafka1`, не установлен парам
 целевой очереди Kafka достаточно установить параметр "Topic Prefix"
 в значение `kafka1.ora1.sourcedb` (см. рисунок ниже).
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/20-set-kafka-prefix.png|alt=20-set-kafka-prefix]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/20-set-kafka-prefix.png|alt=20-set-kafka-prefix]]
 
 ### Создание необходимого количества вспомогательных подписок
 
@@ -326,16 +326,16 @@ unlock subscription ;
 
 ## Запуск первоначальной синхронизации
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/31-running-workload.png|alt=31-running-workload]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/31-running-workload.png|alt=31-running-workload]]
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
 
 ## Запуск основного процесса репликации
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/41-mirror-started.png|alt=41-mirror-started]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/41-mirror-started.png|alt=41-mirror-started]]
 
-[[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/42-mirror-statistics.png|alt=42-mirror-statistics]]
+[[/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/42-mirror-statistics.png|alt=42-mirror-statistics]]
 
 ## Заключение
