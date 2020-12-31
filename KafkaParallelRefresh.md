@@ -326,11 +326,96 @@ unlock subscription ;
 
 ## 9. Запуск первоначальной синхронизации
 
+Действия по запуску процедуры первоначальной синхронизации включают в себя:
+1. Установку позиции репликации сперва для основной подписки, затем для каждой
+вспомогательной подписки.
+1. Настройку ограничений для выполнения операции Refresh в каждой вспомогательной
+подписке (с целью распределения между ними записей исходной реплицируемой таблицы).
+1. Собственно запуск вспомогательных подписок в режиме Refresh.
+
+### 9.1. Установка позиций репликации
+
+Установка позиции репликации выполняется с помощью команды CHCCLP
+`mark capture point`, либо с помощью опции "Mark table capture point for mirroring",
+вызываемой для конкретной реплицируемой таблицы в консоли управления.
+
+Фрагмент скрипта CHCCLP для установки позиций репликации:
+```
+# Для основной подписки
+select subscription name "BIGTAB1" ;
+lock subscription;
+select table mapping sourceSchema "CDCDEMO" sourceTable "TAB_BIG";
+mark capture point;
+unlock subscription;
+# Для первой вспомогательной подписки
+select subscription name "REFBIG01" ;
+lock subscription;
+select table mapping sourceSchema "CDCDEMO" sourceTable "TAB_BIG";
+mark capture point;
+unlock subscription;
+...
+```
+
+### 9.2. Ограничение состава записев для вспомогательных подписок
+
+Ограничение состава записей для операции Refresh во вспомогательных
+подписках в этом примере делается на основе значения остатка от деления
+целочисленного поля `A` (первичного ключа таблицы) на количество
+вспомогательных подписок (для примера создаётся 10 вспомогательных
+подписок): `MOD(A,10)=X`, где `X` - значение от 0 до 9.
+
+Настройка ограничений состава записей для операции Refresh выполняется
+с помощью команды CHCCLP `flag refresh`, либо с помощью опции "Flag for Refresh",
+вызываемой для конкретной реплицируемой таблицы в консоли управления.
+
+Фрагмент скрипта CHCCLP для настройки ограничений:
+```
+# Первая вспомогательная подписка
+select subscription name "REFBIG01" ;
+lock subscription ;
+select table mapping sourceSchema "CDCDEMO" sourceTable "TAB_BIG";
+flag refresh type standard enableSubset true sourceSql "MOD(A,10)=0" ;
+unlock subscription;
+
+# Вторая вспомогательная подписка
+select subscription name "REFBIG02" ;
+lock subscription ;
+select table mapping sourceSchema "CDCDEMO" sourceTable "TAB_BIG";
+flag refresh type standard enableSubset true sourceSql "MOD(A,10)=1" ;
+unlock subscription;
+
+...
+```
+
+### 9.3. Запуск и мониторинг вспомогательных подписок
+
+Для запуска вспомогательных подписок можно использовать команду CHCCLP
+`start refresh`, либо опцию "Start Refresh" консоли управления.
+
+В момент работы вспомогательных подписок основная подписка должна быть
+остановлена.
+
+Для мониторинга прогресса первоначальной синхронизации можно использовать
+функции консоли управления, а также команду CHCCLP `monitor replication`.
+
+На рисунке ниже показан внешний вид разделе мониторинга консоли управления
+в момент работы вспомогательных подписок.
+
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/30-running-refresh.png|alt=30-running-refresh]]
+
+Для имитации реальной пользовательской нагрузки на источник параллельно
+с первоначальной синхронизацией был запущен сценарий Apache JMeter.
+Соответствующий экран мониторинга показан на рисунке ниже.
 
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/31-running-workload.png|alt=31-running-workload]]
 
+Признаком завершения процесса первоначальной синхронизации является успешное
+(без ошибок) завершение всех вспомогательных подписок. На рисунке ниже можно
+видеть, что вспомогательная подписка `REFBIG01` завершилась, обеспечив передачу
+10 млн. записей (корректный результат для наших синтетических данных). 
+
 [[https://github.com/zinal/IIDR-Russian/blob/main/kafka-parallel-refresh/screens-final/40-refresh-completed.png|alt=40-refresh-completed]]
+
 
 ## 10. Запуск основного процесса репликации
 
